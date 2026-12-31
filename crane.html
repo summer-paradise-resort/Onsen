@@ -392,12 +392,30 @@ body{position:fixed;inset:0;background-attachment:scroll!important}
 .inn-toast{position:absolute;left:50%;top:max(57px,calc(env(safe-area-inset-top) + 47px));transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);z-index:14;padding:9px 15px;background:#2c2020ec;border:1px solid #d0ae7c;border-radius:6px;color:#f7e9d4;font-size:14px;text-align:center;pointer-events:none}
 .inn-toast[hidden]{display:none}
 @media(max-height:480px) and (orientation:landscape){.inn-return{font-size:12px;padding:6px;min-height:32px}}
+
+/* Resort typography: restrained navigation and prize presentation. */
+:root{font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",serif}
+.game .inn-return{background:none;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;padding:8px 5px;color:#fff3dd;font-size:13px;font-weight:400;letter-spacing:.06em;text-shadow:0 1px 5px #24160e;min-height:40px}
+.game .quick-tools .sound-btn{background:none;border:0;border-radius:0;box-shadow:none;color:#fff3dd;font-size:23px;text-shadow:0 1px 5px #24160e}
+.game .quick-tools .sound-btn[aria-pressed=false]{background:none;color:#c4b7a7}
+.reward-dialog,.reward-dialog.gold{color-scheme:light;background:#f6f2e9;color:#16434a;border:1px solid #b8a78a;border-radius:0;box-shadow:0 16px 60px #100a1555;padding:26px 25px 22px}
+.reward-dialog .result-close{background:none;border:0;border-radius:0;color:#16434a;font-weight:400;font-size:24px}
+.reward-dialog .reward-badge,.reward-dialog.gold .reward-badge{font-family:inherit;font-size:12px;font-weight:400;letter-spacing:.18em;color:#92713d;margin:4px 25px 12px}
+.reward-dialog h2{font-size:22px;line-height:1.55;letter-spacing:.1em;font-weight:400;color:#16434a}
+.reward-dialog p{font-size:13px;line-height:2;letter-spacing:.04em;color:#4b5958;margin:8px 0 18px}
+.reward-dialog .reward-art,.reward-dialog.gold .reward-art{background:none}
+.reward-dialog.ticket-result .reward-art{width:min(100%,220px);height:100px}
+.reward-dialog .dialog-actions{gap:0;border-top:1px solid #cfc5b3}
+.reward-dialog .dialog-actions .primary,.reward-dialog .dialog-actions #openCapsuleBtn,.reward-dialog .dialog-actions #playAgainBtn{background:none;border:0;border-bottom:1px solid #cfc5b3;border-radius:0;box-shadow:none;color:#16434a;font-size:14px;font-weight:400;letter-spacing:.08em;min-height:44px;padding:11px 4px}
+.reward-dialog .dialog-actions #openCapsuleBtn{color:#92713d}
+.inn-toast{border-radius:0;font-size:13px;font-weight:400;letter-spacing:.04em}
+@media(max-height:570px){.reward-dialog{padding:16px 20px}.reward-dialog.ticket-result .reward-art{height:85px}}
 </style>
 </head>
 <body>
 <main class="game">
  <h1 class="sr-only">雪月のゲームコーナー</h1>
- <button type="button" class="inn-return" id="innReturn">ゲームコーナーへ戻る</button>
+ <button type="button" class="inn-return" id="innReturn">← 戻る</button>
  <div id="innToast" class="inn-toast" role="status" hidden></div>
  <div class="quick-tools">
   <button id="soundBtn" class="icon-button sound-btn" type="button" aria-pressed="true" aria-label="音楽・効果音のオン・オフ">♪</button>
@@ -425,7 +443,7 @@ body{position:fixed;inset:0;background-attachment:scroll!important}
 </main>
 <dialog id="resultDialog" class="dialog reward-dialog">
  <button class="close result-close" aria-label="閉じる" data-close="resultDialog">×</button>
- <div class="reward-badge" id="rewardBadge">獲得！</div>
+ <div class="reward-badge" id="rewardBadge">獲得した景品</div>
  <div class="reward-art" id="rewardArt"><canvas width="640" height="560" id="rewardCanvas"></canvas><div class="reward-spark">✧</div></div>
  <h2 id="rewardTitle"></h2>
  <p id="rewardDescription"></p>

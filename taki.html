@@ -166,7 +166,22 @@ dialog::backdrop{background:#0009;backdrop-filter:blur(7px)}.panel-head{display:
 .header{justify-content:center;text-align:center}.brand h1{font-weight:400;letter-spacing:.18em}
 .orb-target:focus-visible{outline:none!important}
 .immersive-exit{position:absolute;z-index:9;bottom: max(18px,env(safe-area-inset-bottom));right:18px;background:#071c2940;border:0;border-radius:50%;width:44px;height:44px;font-size:23px;color:#d9e8ed;opacity:.65}
+
+/* Refined ryokan typography; preserve the immersive canvas. */
+html,body,button{font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,serif;font-weight:400}
+.brand h1{font-size:clamp(26px,4vw,38px);letter-spacing:.16em;line-height:1.4}
+.header{padding-top:max(20px,env(safe-area-inset-top))}
+.immersive-exit{display:none!important}
+.reward.show .reward-caption{display:block!important;visibility:visible;pointer-events:none}
+.reward-caption .rarity,.reward-caption p{display:none!important}
+.reward-caption .reward-text{display:flex;flex-direction:column;align-items:center;padding:0;background:none}
+.reward-caption h2{font-family:"Yuji Syuku","Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(23px,4vw,34px);font-weight:400;letter-spacing:.12em;margin:0;line-height:1.5}
+.reward-caption .new-label{order:-1;background:none;color:#e3bd78;border:0;border-radius:0;padding:0;margin:0 0 3px;font:italic 14px Georgia,serif;letter-spacing:.12em;visibility:visible}
+.reward-caption .new-label:empty{display:none!important}
+dialog.panel{border-radius:0;background:#102c3b;border:1px solid #8eb4c37d;box-shadow:none;padding:25px}
+.panel h2{font-size:22px;letter-spacing:.12em}.panel p{font-size:13px;line-height:2}.close-btn{background:none;border:0;border-radius:0;font-size:23px}.collect-item{border-radius:0;background:transparent}.collection-grid{gap:14px}.motion-options{border-radius:0}.motion-options button{font-weight:400}.motion-options button[aria-pressed="true"]{font-weight:400}.progress{border-radius:0}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap">
 </head>
 <body>
 <main class="game">
@@ -758,7 +773,7 @@ function begin(){
  orbTarget.hidden=true;orbTarget.style.setProperty('--orb-rgb',orbTiers[current.rarity].rgb);
  reward.classList.add('resetting');reward.classList.remove('show');reward.dataset.rarity=current.rarity;reward.style.setProperty('--rarity',tierOf(current.rarity).color);
  prizeArt(pImage,current);pImage.alt=current.name;rarity.textContent=current.rarity;
- $('#prizeName').textContent=current.name;$('#prizeDesc').textContent=current.desc;$('#newLabel').textContent='';
+ $('#prizeName').textContent=current.name.startsWith('白')?current.name:'白'+current.name;$('#prizeDesc').textContent=current.desc;$('#newLabel').textContent='';
  drawBtn.disabled=true;settingsBtn.disabled=true;
  drawText.textContent='滝が開いています…';instruction.textContent='滝の向こうを、ゆっくりと。';
 }
@@ -779,20 +794,21 @@ function reveal(now){
  if(revealed||phase!=='ripple')return;revealed=true;phase='revealing';rewardStart=now;
  const isNew=!collected[current.id];collected[current.id]=(collected[current.id]||0)+1;
  sendInn('reward',{id:current.id});inn.awarded=true;
- $('#newLabel').textContent=isNew?'NEW ・ 初獲得':'コレクションに追加';
+ $('#newLabel').textContent=isNew?'new!':'';
  reward.classList.remove('resetting');reward.classList.add('show');syncCollection();instruction.textContent='';drawText.textContent='神獣と出会いました';
 }
 function finish(){phase='result';drawBtn.disabled=false;settingsBtn.disabled=false;drawText.textContent='旅館へ戻る';instruction.textContent='神獣と出会いました';}
 drawBtn.addEventListener('click',()=>{if(phase==='result')sendInn('return');else begin()});
 orbTarget.addEventListener('click',touchOrb);
 canvas.addEventListener('click',e=>{
+ if(phase==='result'){sendInn('return');return;}
  if(!canBegin())return;
  const rect=canvas.getBoundingClientRect(),x=(e.clientX-rect.left-ox)/scale,y=(e.clientY-rect.top-oy)/scale;
  if(x>=center-330&&x<=center+330&&y>=waterTop-35&&y<=waterBottom+25)begin();
 });
 document.addEventListener('keydown',e=>{
  if((e.code==='Space'||e.code==='Enter')&&e.target===document.body&&!document.querySelector('dialog[open]')){
-  if(canBegin()){e.preventDefault();begin()}else if(phase==='awaitOrb'){e.preventDefault();orbTarget.focus({preventScroll:true})}
+  if(phase==='result'){e.preventDefault();sendInn('return')}else if(canBegin()){e.preventDefault();begin()}else if(phase==='awaitOrb'){e.preventDefault();orbTarget.focus({preventScroll:true})}
  }
 });
 $('#openCollection').addEventListener('click',()=>{$('#collection').showModal()});
@@ -1176,7 +1192,7 @@ function restoreInnReward(){
  if(!inn.awarded)return;
  current=choose();placeBeast();beastMotion.reset();phase='result';revealed=true;start=performance.now()-10000;rewardStart=performance.now()-1000;
  orbTarget.hidden=true;reward.classList.remove('resetting');reward.dataset.rarity=current.rarity;reward.style.setProperty('--rarity',tierOf(current.rarity).color);
- prizeArt(pImage,current);pImage.alt=current.name;rarity.textContent=current.rarity;$('#prizeName').textContent=current.name;$('#prizeDesc').textContent=current.desc;$('#newLabel').textContent=inn.wasNew?'NEW ・ 初獲得':'コレクションに追加';
+ prizeArt(pImage,current);pImage.alt=current.name;rarity.textContent=current.rarity;$('#prizeName').textContent=current.name.startsWith('白')?current.name:'白'+current.name;$('#prizeDesc').textContent=current.desc;$('#newLabel').textContent=inn.wasNew?'new!':'';
  reward.classList.add('show');finish();
 }
 restoreInnReward();
