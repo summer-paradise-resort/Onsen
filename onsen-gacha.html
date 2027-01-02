@@ -182,7 +182,7 @@ function loadAsset(path){
     raf=requestAnimationFrame(tick);
     return true;
   }
-  window.OnsenGacha=Object.freeze({draw,drawSecret,play,secretImage:id=>{const bath=SECRET_BATHS.find(b=>b.id===id);return bath?loadAsset(bath.image):""},results:Object.freeze(BATHS.map(b=>Object.freeze({id:b.id,name:b.name,description:b.description}))),secretResults:Object.freeze(SECRET_BATHS.map(b=>Object.freeze({id:b.id,name:b.name,description:b.description}))),isRunning:()=>running});
+  window.OnsenGacha=Object.freeze({draw,drawSecret,play,select:id=>BATHS.find(b=>b.id===id),photo:id=>{const b=[...BATHS,...SECRET_BATHS].find(x=>x.id===id);return b?loadAsset(b.image):""},secretImage:id=>{const bath=SECRET_BATHS.find(b=>b.id===id);return bath?loadAsset(bath.image):""},results:Object.freeze(BATHS.map(b=>Object.freeze({id:b.id,name:b.name,description:b.description}))),secretResults:Object.freeze(SECRET_BATHS.map(b=>Object.freeze({id:b.id,name:b.name,description:b.description}))),isRunning:()=>running});
 })();
 </script>
 </body></html>
